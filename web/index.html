@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafetería · Punto de venta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Ilustraciones reutilizables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-bean" viewBox="0 0 40 56">
+        <ellipse cx="20" cy="28" rx="16" ry="25" fill="#5a3522"/>
+        <path d="M20 4 C8 20 32 36 20 52" stroke="#2a1810" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-croissant" viewBox="0 0 160 100">
+        <g fill="#d9923b" stroke="#a8641f" stroke-width="2.5" stroke-linejoin="round">
+          <ellipse cx="26" cy="74" rx="13" ry="17" transform="rotate(-50 26 74)"/>
+          <ellipse cx="134" cy="74" rx="13" ry="17" transform="rotate(50 134 74)"/>
+          <ellipse cx="50" cy="58" rx="20" ry="25" transform="rotate(-25 50 58)"/>
+          <ellipse cx="110" cy="58" rx="20" ry="25" transform="rotate(25 110 58)"/>
+          <ellipse cx="80" cy="50" rx="26" ry="31"/>
+        </g>
+        <g fill="none" stroke="#f2c47c" stroke-width="3" stroke-linecap="round">
+          <path d="M70 32 C66 44 66 56 70 68"/>
+          <path d="M90 32 C94 44 94 56 90 68"/>
+          <path d="M40 46 C36 54 38 62 42 70"/>
+          <path d="M120 46 C124 54 122 62 118 70"/>
+        </g>
+      </symbol>
+      <symbol id="i-cup" viewBox="0 0 220 180">
+        <ellipse cx="110" cy="152" rx="88" ry="16" fill="#e0d0b4"/>
+        <ellipse cx="110" cy="148" rx="88" ry="14" fill="#fbf6ee"/>
+        <path d="M178 82 H192 C210 82 210 120 186 120 H174" fill="none" stroke="#fbf6ee" stroke-width="10" stroke-linecap="round"/>
+        <path d="M42 70 H178 V96 C178 128 154 150 110 150 C66 150 42 128 42 96 Z" fill="#fbf6ee"/>
+        <ellipse cx="110" cy="70" rx="68" ry="13" fill="#e0d0b4"/>
+        <ellipse cx="110" cy="71" rx="62" ry="10" fill="#6a3f26"/>
+        <path d="M110 76 C97 69 99 62 106 63 C109 64 110 66 110 66 C110 66 111 64 114 63 C121 62 123 69 110 76Z" fill="#e8c99a"/>
+      </symbol>
+      <symbol id="n-inicio" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="n-productos" viewBox="0 0 24 24"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 3v3M13 3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="n-consultas" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <aside class="side">
+    <div class="marca">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="24" fill="#e8b863"/>
+        <path d="M12 21h20v6a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8zM32 22h2.5a3.5 3.5 0 0 1 0 7H32" fill="none" stroke="#2a1810" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17 9c-2 2 2 3 0 6M23 9c-2 2 2 3 0 6M29 9c-2 2 2 3 0 6" fill="none" stroke="#2a1810" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h1>Cafetería</h1>
+    </div>
+    <nav>
+      <button data-v="inicio" class="on"><svg class="ico"><use href="#n-inicio"/></svg>Inicio</button>
+      <button data-v="productos"><svg class="ico"><use href="#n-productos"/></svg>Productos</button>
+      <button data-v="consultas"><svg class="ico"><use href="#n-consultas"/></svg>Consultas</button>
+    </nav>
+    <div class="side-pie" aria-hidden="true">
+      <svg viewBox="0 0 200 120">
+        <use href="#i-bean" x="8" y="6" width="22" height="31" transform="rotate(-20 19 21)"/>
+        <use href="#i-bean" x="168" y="30" width="20" height="28" transform="rotate(30 178 44)"/>
+        <use href="#i-croissant" x="6" y="52" width="92" height="58"/>
+        <use href="#i-cup" x="92" y="30" width="104" height="85"/>
+      </svg>
+    </div>
+  </aside>
+
+  <main>
+    <div id="aviso" class="aviso" hidden></div>
+
+    <section id="v-inicio">
+      <div class="hero">
+        <div class="hero-txt">
+          <p class="hero-dia" id="hoy"></p>
+          <h2 id="saludo">Buenos días</h2>
+          <p class="hero-sub">Así va la cafetería hoy. Revisa las ventas y los productos que ya casi se acaban.</p>
+        </div>
+        <svg class="hero-img" viewBox="0 0 360 260" role="img" aria-label="Taza de café con un croissant y granos de café">
+          <circle cx="190" cy="128" r="112" fill="#3f6150"/>
+          <circle cx="190" cy="128" r="84" fill="#e8b863" opacity=".9"/>
+          <use href="#i-bean" x="40" y="30" width="30" height="42" transform="rotate(-25 55 51)"/>
+          <use href="#i-bean" x="305" y="46" width="26" height="36" transform="rotate(35 318 64)"/>
+          <use href="#i-bean" x="318" y="170" width="24" height="34" transform="rotate(-15 330 187)"/>
+          <use href="#i-bean" x="150" y="226" width="20" height="28" transform="rotate(50 160 240)"/>
+          <g transform="translate(78 52)">
+            <g class="vapor" fill="none" stroke="#fbf6ee" stroke-width="6" stroke-linecap="round" opacity=".75">
+              <path d="M90 52 C78 38 102 30 90 12"/>
+              <path d="M114 50 C102 34 126 26 114 6"/>
+              <path d="M138 52 C126 38 150 30 138 12"/>
+            </g>
+            <use href="#i-cup" x="0" y="46" width="220" height="180"/>
+          </g>
+          <use href="#i-croissant" x="14" y="168" width="130" height="81"/>
+        </svg>
+      </div>
+
+      <h3>Resumen del día</h3>
+      <div id="stats" class="stats"></div>
+      <h3>Productos por agotarse (5 o menos)</h3>
+      <div id="bajo" class="tabla"></div>
+    </section>
+
+    <section id="v-productos" hidden>
+      <div class="barra">
+        <div class="barra-t">
+          <svg class="barra-i" viewBox="0 0 220 180" aria-hidden="true"><use href="#i-cup"/></svg>
+          <h2>Productos</h2>
+        </div>
+        <button id="nuevo" class="pri">Nuevo producto</button>
+      </div>
+      <div id="tabla-prod" class="tabla"></div>
+    </section>
+
+    <section id="v-consultas" hidden>
+      <div class="barra">
+        <div class="barra-t">
+          <svg class="barra-i" viewBox="0 0 160 100" aria-hidden="true"><use href="#i-croissant"/></svg>
+          <h2>Consultas</h2>
+        </div>
+      </div>
+      <div id="lista-q" class="grid"></div>
+    </section>
+  </main>
+
+  <dialog id="dlg">
+    <form id="frm">
+      <div class="dlg-cab">
+        <svg viewBox="0 0 220 180" aria-hidden="true"><use href="#i-cup"/></svg>
+        <h3 id="dlg-t">Nuevo producto</h3>
+      </div>
+      <label>Nombre <input name="nombre" required maxlength="120" /></label>
+      <label>Categoría <select name="categoria_id" required></select></label>
+      <div class="fila">
+        <label>Precio <input name="precio" type="number" step="0.01" min="0" required /></label>
+        <label>Stock <input name="stock" type="number" step="1" min="0" required /></label>
+      </div>
+      <div class="acciones">
+        <button type="button" id="cancelar">Cancelar</button>
+        <button class="pri">Guardar producto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      var h = new Date().getHours();
+      document.getElementById('saludo').textContent = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
+      document.getElementById('hoy').textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+    })();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
